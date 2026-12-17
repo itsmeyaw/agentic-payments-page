@@ -4,28 +4,80 @@ export const stages = [
     name: 'Discovery',
     description:
       'The agent finds a service, compares offers and records what the user wants to buy.',
-    codes: 'D1 to D3, B1 to B2',
+    codeGroups: {
+      'Discovery substrates (D)': {
+        D1: 'Agents discover services through structured capability descriptions.',
+        D2: 'Identity and delegation data inform service discovery.',
+        D3: 'Past interactions help agents rank services.',
+      },
+      'Intent-binding primitives (B)': {
+        B1: 'Service responses bind payment terms to requests.',
+        B2: 'Delegation ties payments to identities and sessions.',
+      },
+    },
   },
   {
     id: 'authorization',
     name: 'Authorization',
     description: 'A wallet or issuer checks who can spend, how much and under what conditions.',
-    codes: 'A1 to A3, E1 to E3',
+    codeGroups: {
+      'Authorization carriers (A)': {
+        A1: 'Smart contracts enforce delegated permissions.',
+        A2: 'Token allowances or approvals authorize spending.',
+        A3: 'Programmable wallets validate operations before execution.',
+      },
+      'Policy expressiveness (E)': {
+        E1: 'Policies restrict which actions agents may perform.',
+        E2: 'Policies limit parameters for each transaction.',
+        E3: 'Policies depend on context or past activity.',
+      },
+    },
   },
   {
     id: 'execution',
     name: 'Execution',
     description: 'The payment system submits the transfer, pays fees and settles the funds.',
-    codes: 'S1 to S2, O1 to O3, G1 to G3',
+    codeGroups: {
+      'Settlement paths (S)': {
+        S1: 'Each payment settles directly on the blockchain.',
+        S2: 'Off-chain payments settle later on-chain.',
+      },
+      'Submission and fee orchestration (O)': {
+        O1: 'Clients sign, submit, and fund their transactions.',
+        O2: 'Bundlers submit operations for smart contract wallets.',
+        O3: 'Facilitators submit transfers using off-chain signatures.',
+      },
+      'Access-gating evidence (G)': {
+        G1: 'On-chain payment confirmation unlocks service access.',
+        G2: 'Off-chain payment updates unlock service access.',
+        G3: 'Verifiable proofs or attestations unlock service access.',
+      },
+    },
   },
   {
     id: 'accounting',
     name: 'Accounting',
     description:
       'The parties reconcile receipts and check whether the seller delivered what the buyer paid for.',
-    codes: 'V1 to V2, C1 to C3',
+    codeGroups: {
+      'Verification evidence (V)': {
+        V1: 'Blockchain transaction records prove payment.',
+        V2: 'Service receipts or logs record payment events.',
+      },
+      'Service-payment coupling (C)': {
+        C1: 'Confirmed payments trigger service execution.',
+        C2: 'Later reviews link payments to service outcomes.',
+        C3: 'Protocol rules make payment and delivery interdependent.',
+      },
+    },
   },
 ] as const
+
+export const lifecycleCodes = new Map(
+  stages.flatMap(({ codeGroups }) =>
+    Object.values<Record<string, string>>(codeGroups).flatMap((codes) => Object.entries(codes)),
+  ),
+)
 
 export const layers = [
   {

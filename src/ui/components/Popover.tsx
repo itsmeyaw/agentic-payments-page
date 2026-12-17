@@ -30,3 +30,26 @@ export function PopoverContent({ title, action, children }: PopoverContentProps)
     </BasePopover.Portal>
   )
 }
+
+export function PopoverHint({ label, children }: { label: string; children: string }) {
+  return (
+    <Popover>
+      <PopoverTrigger
+        openOnHover
+        className="rounded-sm px-1 py-0.5 text-link underline decoration-dotted underline-offset-4"
+      >
+        {label}
+      </PopoverTrigger>
+      <BasePopover.Portal>
+        <BasePopover.Positioner side="top" sideOffset={6} className="z-60">
+          <BasePopover.Popup
+            aria-label={label}
+            className="max-w-64 rounded-md border bg-panel px-3 py-2 text-sm text-ink shadow-md"
+          >
+            <BasePopover.Description>{children}</BasePopover.Description>
+          </BasePopover.Popup>
+        </BasePopover.Positioner>
+      </BasePopover.Portal>
+    </Popover>
+  )
+}

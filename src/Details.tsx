@@ -1,7 +1,8 @@
 import { Button } from './ui/components/Button'
 import { DrawerBody, DrawerContent, DrawerDescription, DrawerTitle } from './ui/components/Drawer'
+import { PopoverHint } from './ui/components/Popover'
 import { Icon, LayerIcon } from './ui/Icon'
-import { categories, layers, stages, type Protocol } from './protocols'
+import { categories, layers, lifecycleCodes, stages, type Protocol } from './protocols'
 
 const papers = {
   zhang: {
@@ -74,8 +75,8 @@ function Guide() {
       </ul>
       <h3>Payment stages</h3>
       <p>
-        Zhang and colleagues use letter and number codes to distinguish designs at each stage. The
-        protocol details list the codes that apply.
+        Zhang and colleagues use letter and number codes to distinguish designs at each stage.
+        Select a code in the protocol details to see its meaning.
       </p>
       {stages.map((stage, index) => (
         <section key={stage.id} className="mt-4">
@@ -84,7 +85,19 @@ function Guide() {
             {index + 1}. {stage.name}
           </h4>
           <p>{stage.description}</p>
-          <span className="text-xs">{stage.codes}</span>
+          {Object.entries<Record<string, string>>(stage.codeGroups).map(([name, codes]) => (
+            <div key={name} className="ms-4 mt-3 text-[13px]">
+              <h5 className="font-semibold text-ink">{name}</h5>
+              <dl className="mt-1 grid gap-1">
+                {Object.entries(codes).map(([code, definition]) => (
+                  <div key={code} className="grid grid-cols-[2rem_1fr] gap-2">
+                    <dt className="font-mono font-medium text-ink">{code}</dt>
+                    <dd>{definition}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
         </section>
       ))}
       <h3>IMF layers</h3>
@@ -146,7 +159,18 @@ function ProtocolDetails({ protocol }: { protocol: Protocol }) {
       <h3>Limitations</h3>
       <p>{protocol.limitation}</p>
       <h3>Lifecycle codes</h3>
-      <p className="font-mono text-[13px]">{protocol.variants}</p>
+      <p className="font-mono text-[13px]">
+        {protocol.variants.split(/(\b[A-Z]\d+\b)/).map((part, index) => {
+          const definition = lifecycleCodes.get(part)
+          return definition ? (
+            <PopoverHint key={index} label={part}>
+              {definition}
+            </PopoverHint>
+          ) : (
+            part
+          )
+        })}
+      </p>
       <h3>Sources</h3>
       <Sources protocol={protocol} expanded />
     </>
