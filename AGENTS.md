@@ -1,0 +1,4 @@
+- Use Tailwind for styling
+- No random comment or markdown files unless asked
+- No `useEffect` usage
+- Use BaseUI for components

@@ -1,0 +1,206 @@
+import { Button } from './ui/components/Button'
+import { DrawerBody, DrawerContent, DrawerDescription, DrawerTitle } from './ui/components/Drawer'
+import { Icon, LayerIcon } from './ui/Icon'
+import { categories, layers, stages, type Protocol } from './protocols'
+
+const papers = {
+  zhang: {
+    author: 'Zhang et al.',
+    title: 'SoK: Blockchain Agent-to-Agent Payments',
+    href: 'https://arxiv.org/abs/2604.03733',
+  },
+  imf: {
+    author: 'IMF',
+    title: 'How Agentic AI Will Reshape Payments',
+    href: 'https://www.imf.org/en/publications/imf-notes/issues/2026/04/22/how-agentic-ai-will-reshape-payments-575560',
+  },
+}
+
+export function Sources({ protocol, expanded }: { protocol?: Protocol; expanded?: boolean }) {
+  return (
+    <div className={expanded ? 'grid gap-2' : 'flex flex-wrap gap-4'}>
+      {!expanded && <span>Sources</span>}
+      {(['zhang', 'imf'] as const).map((key) => {
+        const paper = papers[key]
+        if (protocol && !protocol[key]) return null
+        return (
+          <a
+            key={key}
+            className="inline-flex w-fit items-center gap-1 font-medium text-link underline-offset-4 hover:underline"
+            href={paper.href}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span>
+              {paper.author}
+              {expanded && `, ${protocol?.[key] ?? paper.title}`}
+            </span>
+            <Icon name="external" className="size-3.5 shrink-0" />
+          </a>
+        )
+      })}
+    </div>
+  )
+}
+
+function Guide() {
+  return (
+    <>
+      <DrawerTitle>How to read the map</DrawerTitle>
+      <DrawerDescription>
+        The map compares 28 protocols, research proposals and payment systems. Zhang and colleagues
+        describe 16 of them. The IMF note covers five of those and adds 12 more.
+      </DrawerDescription>
+      <h3>Reading the matrix</h3>
+      <p>
+        Each column shows a payment stage. Each row shows which layer handles it. Point to a
+        protocol or focus it with the keyboard to trace its path. Select it to read the details.
+      </p>
+      <p>Colors group protocols by category. Open Filters to show one category at a time.</p>
+      <ul className="mt-3 grid gap-3">
+        <li className="flex gap-3">
+          <span className="legend primary mt-1" />
+          <span>
+            A primary role means the protocol performs that task. The table shows a full circle.
+          </span>
+        </li>
+        <li className="flex gap-3">
+          <span className="legend partial mt-1" />
+          <span>
+            A partial role means the protocol helps with the task or relies on another system. The
+            table shows a half circle.
+          </span>
+        </li>
+      </ul>
+      <h3>Payment stages</h3>
+      <p>
+        Zhang and colleagues use letter and number codes to distinguish designs at each stage. The
+        protocol details list the codes that apply.
+      </p>
+      {stages.map((stage, index) => (
+        <section key={stage.id} className="mt-4">
+          <h4 className="flex items-center gap-2">
+            <Icon name={stage.id} />
+            {index + 1}. {stage.name}
+          </h4>
+          <p>{stage.description}</p>
+          <span className="text-xs">{stage.codes}</span>
+        </section>
+      ))}
+      <h3>IMF layers</h3>
+      <p>
+        The signing boundary separates the first two layers. An agent can propose a payment, but a
+        separate control must verify that the user authorized it.
+      </p>
+      {layers.map((layer, index) => (
+        <section key={layer.id} className="mt-4 flex gap-3">
+          <LayerIcon index={index} />
+          <div>
+            <h4>
+              {layer.id}. {layer.name}
+            </h4>
+            <p>{layer.description}</p>
+          </div>
+        </section>
+      ))}
+      <h3>What the comparison shows</h3>
+      <p>
+        Only A402 and the proposal by Acharya and colleagues have a primary role in accounting. Most
+        systems can show that money moved. That alone cannot prove what the buyer received.
+      </p>
+      <h3>Sources</h3>
+      <p className="mb-3">
+        This map applies both models to every entry. Neither paper rates all 28 entries.
+      </p>
+      <Sources expanded />
+    </>
+  )
+}
+
+function ProtocolDetails({ protocol }: { protocol: Protocol }) {
+  return (
+    <>
+      <DrawerTitle aria-live="polite">{protocol.fullName ?? protocol.name}</DrawerTitle>
+      <div className="mb-4 flex items-center gap-2 text-[13px] font-medium">
+        <span data-category={protocol.category} className="category-dot" />
+        {categories[protocol.category]}
+      </div>
+      <DrawerDescription>{protocol.summary}</DrawerDescription>
+      <h3>Payment stages</h3>
+      <ol className="grid gap-4">
+        {protocol.placements.map(({ stage, strength, layer, note }) => (
+          <li key={stage}>
+            <h4 className="flex flex-wrap items-center gap-2">
+              <Icon name={stage} />
+              {stages.find((s) => s.id === stage)?.name}
+              {layer && <span className="text-xs font-medium text-muted">{layer}</span>}
+              <span className="ms-auto flex items-center gap-1.5 text-xs font-medium text-muted capitalize">
+                <span className={`legend ${strength}`} />
+                {strength}
+              </span>
+            </h4>
+            <p>{note}</p>
+          </li>
+        ))}
+      </ol>
+      <h3>Limitations</h3>
+      <p>{protocol.limitation}</p>
+      <h3>Lifecycle codes</h3>
+      <p className="font-mono text-[13px]">{protocol.variants}</p>
+      <h3>Sources</h3>
+      <Sources protocol={protocol} expanded />
+    </>
+  )
+}
+
+type DetailsProps = {
+  selected: Protocol | null
+  protocols: Protocol[]
+  onSelect: (protocol: Protocol) => void
+}
+
+export function Details({ selected, protocols, onSelect }: DetailsProps) {
+  const index = selected ? protocols.indexOf(selected) : -1
+  function move(offset: number) {
+    onSelect(protocols[(index + offset + protocols.length) % protocols.length])
+  }
+
+  const toolbar = selected ? (
+    <>
+      <Button
+        aria-label="Previous protocol"
+        variant="icon"
+        disabled={protocols.length < 2}
+        onClick={() => move(-1)}
+      >
+        <Icon name="right" className="size-4 rotate-180" />
+      </Button>
+      <span className="tabular-nums">
+        {index + 1} of {protocols.length}
+      </span>
+      <Button
+        aria-label="Next protocol"
+        variant="icon"
+        disabled={protocols.length < 2}
+        onClick={() => move(1)}
+      >
+        <Icon name="right" />
+      </Button>
+    </>
+  ) : (
+    <>
+      <Icon name="guide" />
+      Guide
+    </>
+  )
+
+  return (
+    <DrawerContent toolbar={toolbar}>
+      <DrawerBody key={selected?.id}>
+        <div className="details">
+          {selected ? <ProtocolDetails protocol={selected} /> : <Guide />}
+        </div>
+      </DrawerBody>
+    </DrawerContent>
+  )
+}
