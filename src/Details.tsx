@@ -116,15 +116,7 @@ function Guide() {
           </div>
         </section>
       ))}
-      <h3>What the comparison shows</h3>
-      <p>
-        Only A402 and the proposal by Acharya and colleagues have a primary role in accounting. Most
-        systems can show that money moved. That alone cannot prove what the buyer received.
-      </p>
       <h3>Sources</h3>
-      <p className="mb-3">
-        This map applies both models to every entry. Neither paper rates all 28 entries.
-      </p>
       <Sources expanded />
     </>
   )
