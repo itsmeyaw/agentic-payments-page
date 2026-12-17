@@ -17,26 +17,26 @@ const papers = {
   },
 }
 
-export function Sources({ protocol, expanded }: { protocol?: Protocol; expanded?: boolean }) {
+export function Sources({ expanded }: { expanded?: boolean }) {
   return (
     <div className={expanded ? 'grid gap-2' : 'flex flex-wrap gap-4'}>
       {!expanded && <span>Sources</span>}
       {(['zhang', 'imf'] as const).map((key) => {
         const paper = papers[key]
-        if (protocol && !protocol[key]) return null
         return (
           <a
             key={key}
-            className="inline-flex w-fit items-center gap-1 font-medium text-link underline-offset-4 hover:underline"
+            className="w-fit font-medium text-link underline-offset-4 hover:underline"
             href={paper.href}
             target="_blank"
             rel="noreferrer"
           >
-            <span>
-              {paper.author}
-              {expanded && `, ${protocol?.[key] ?? paper.title}`}
+            {paper.author}
+            {expanded && `, ${paper.title}`}
+            <span className="whitespace-nowrap">
+              {'\u00a0'}
+              <Icon name="external" className="inline size-3.5 align-text-bottom" />
             </span>
-            <Icon name="external" className="size-3.5 shrink-0" />
           </a>
         )
       })}
@@ -164,7 +164,23 @@ function ProtocolDetails({ protocol }: { protocol: Protocol }) {
         })}
       </p>
       <h3>Sources</h3>
-      <Sources protocol={protocol} expanded />
+      <div className="grid gap-2">
+        {protocol.originalSources.map((source) => (
+          <a
+            key={source.href}
+            className="w-fit font-medium text-link underline-offset-4 hover:underline"
+            href={source.href}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {source.title}
+            <span className="whitespace-nowrap">
+              {'\u00a0'}
+              <Icon name="external" className="inline size-3.5 align-text-bottom" />
+            </span>
+          </a>
+        ))}
+      </div>
     </>
   )
 }

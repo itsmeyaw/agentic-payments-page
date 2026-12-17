@@ -123,6 +123,7 @@ export type Protocol = {
   category: Category
   zhang?: string
   imf?: string
+  originalSources: { title: string; href: string }[]
   variants: string
   summary: string
   limitation: string
@@ -156,6 +157,12 @@ export const protocols: Protocol[] = [
     category: 'service-specified',
     zhang: 'Table 1 [53]',
     imf: 'Layer 1 and table 2',
+    originalSources: [
+      {
+        title: 'x402: An open standard for internet-native payments',
+        href: 'https://www.x402.org/x402-whitepaper.pdf',
+      },
+    ],
     variants: 'B1, A2, E2, S1, O3, G1, V1, C1',
     summary:
       'A server sends the price and payment terms in an HTTP 402 response. The client signs a stablecoin payment, and a facilitator submits it to the blockchain.',
@@ -185,6 +192,12 @@ export const protocols: Protocol[] = [
     name: 'MPP',
     category: 'service-specified',
     zhang: 'Table 1 [54]',
+    originalSources: [
+      {
+        title: 'Machine Payments Protocol (Stripe documentation)',
+        href: 'https://docs.stripe.com/payments/machine/mpp',
+      },
+    ],
     variants: 'B1, A2, E2, S1/S2, G1/G2, V1/V2, C1',
     summary:
       'Stripe and Tempo designed the Machine Payments Protocol for card and stablecoin payments. A client can pay per request or use signed vouchers for a session.',
@@ -214,6 +227,13 @@ export const protocols: Protocol[] = [
     name: 'Vaziry et al.',
     category: 'service-specified',
     zhang: 'Table 1 [21]',
+    originalSources: [
+      {
+        title:
+          'Vaziry et al. (2025), Towards multi-agent economies: Enhancing the A2A protocol with ledger-anchored identities and x402 micropayments for AI agents',
+        href: 'https://arxiv.org/abs/2507.19550',
+      },
+    ],
     variants: 'D1/D2, B1, E1/E2, S1, O1, G1, V1, C1',
     summary:
       'Vaziry and colleagues extend the Agent2Agent protocol with identities on a shared ledger and direct x402 payments between agents.',
@@ -239,6 +259,7 @@ export const protocols: Protocol[] = [
     name: 'Skyfire',
     category: 'service-specified',
     zhang: 'Table 1 [51]',
+    originalSources: [{ title: 'Skyfire', href: 'https://skyfire.xyz/' }],
     variants: 'D2, B1, A2, E2, S1, O3, V2, C1',
     summary:
       'Skyfire runs a directory of paid services. Its KYAPay tokens let agents identify themselves and pay a provider.',
@@ -266,6 +287,16 @@ export const protocols: Protocol[] = [
     category: 'service-specified',
     zhang: 'Table 1 [20]',
     imf: 'Layer 1 and box 1',
+    originalSources: [
+      {
+        title: 'Mastercard Agent Pay (developer documentation; sign-in required)',
+        href: 'https://developer.mastercard.com/mastercard-checkout-solutions/documentation/use-cases/agent-pay/',
+      },
+      {
+        title: 'Mastercard Agent Pay (launch announcement)',
+        href: 'https://investor.mastercard.com/investor-news/investor-news-details/2025/Mastercard-Unveils-Agent-Pay-Pioneering-Agentic-Payments-Technology-to-Power-Commerce-in-the-Age-of-AI/default.aspx',
+      },
+    ],
     variants: 'A2, E2, S1 (Card), V2, C2',
     summary:
       'Mastercard issues payment tokens that let agents make card purchases within limits set by the issuer.',
@@ -291,6 +322,12 @@ export const protocols: Protocol[] = [
     category: 'owner-specified',
     zhang: 'Table 1 [55]',
     imf: 'Layer 3 and table 2',
+    originalSources: [
+      {
+        title: 'ERC-4337 account abstraction documentation',
+        href: 'https://docs.erc4337.io/index.html',
+      },
+    ],
     variants: 'A3, E2/E3, S1, O2, V1',
     summary:
       'ERC-4337 lets Ethereum smart wallets run their own approval rules. A bundler submits approved operations, and a paymaster can cover the fees.',
@@ -319,6 +356,13 @@ export const protocols: Protocol[] = [
     name: 'Dimitrov et al.',
     category: 'owner-specified',
     zhang: 'Table 1 [56]',
+    originalSources: [
+      {
+        title:
+          'Dimitrov and Prinz (2025), Leveraging AI agents for task automation in blockchain wallets with account abstraction',
+        href: 'https://doi.org/10.1109/BCCA66705.2025.11229558',
+      },
+    ],
     variants: 'A3, E3, O2, V1',
     summary:
       "Dimitrov and colleagues put the owner's spending rules inside a smart wallet. The wallet checks each proposed payment against the task and prior spending.",
@@ -339,6 +383,13 @@ export const protocols: Protocol[] = [
     name: 'Gorzny et al.',
     category: 'owner-specified',
     zhang: 'Table 1 [57]',
+    originalSources: [
+      {
+        title:
+          'Gorzny et al. (2025), Account abstraction for enforcing blockchain-based AI agent non-functional requirements',
+        href: 'https://doi.org/10.1109/REW66121.2025.00053',
+      },
+    ],
     variants: 'A3, E3, O2, V1',
     summary:
       'Gorzny and colleagues use smart accounts to limit how much an agent can spend, how often it can pay and when it can act.',
@@ -364,6 +415,13 @@ export const protocols: Protocol[] = [
     fullName: 'Kite AI',
     category: 'identity-augmented',
     zhang: 'Table 1 [23]',
+    originalSources: [
+      {
+        title:
+          'Kite, From human-centric to agent-native: Building trustless payment infrastructure for agentic AI',
+        href: 'https://kite.foundation/whitepaper',
+      },
+    ],
     variants: 'D2, B2, A3, E3, S2, G2, V1/V2',
     summary:
       'Kite separates user, agent and session keys. An agent can make repeated payments within a session and settle the balance later.',
@@ -399,6 +457,9 @@ export const protocols: Protocol[] = [
     category: 'identity-augmented',
     zhang: 'Table 1 [50]',
     imf: 'Layer 2 and table 2',
+    originalSources: [
+      { title: 'ERC-8004: Trustless agents', href: 'https://eips.ethereum.org/EIPS/eip-8004' },
+    ],
     variants: 'D2/D3, A1, E3, V1, C2',
     summary:
       'ERC-8004 defines public registries for agent identities, reputation and validation results. Other agents can consult them before choosing a provider.',
@@ -428,6 +489,12 @@ export const protocols: Protocol[] = [
     fullName: 'Circle Nanopayments',
     category: 'execution-infra',
     zhang: 'Table 1 [58]',
+    originalSources: [
+      {
+        title: 'Circle Nanopayments',
+        href: 'https://www.circle.com/nanopayments#features',
+      },
+    ],
     variants: 'A2, S2, O3, G2, V1/V2',
     summary:
       'Circle groups small x402 stablecoin payments and settles the net balances in batches. Many requests can share a single network fee.',
@@ -451,6 +518,7 @@ export const protocols: Protocol[] = [
     name: 'Tempo',
     category: 'execution-infra',
     zhang: 'Table 1 [59]',
+    originalSources: [{ title: 'Tempo', href: 'https://tempo.xyz/' }],
     variants: 'S2, G1, V1',
     summary:
       'Tempo is a blockchain for stablecoin payments. It supports payment sessions that track multiple charges before settlement.',
@@ -470,6 +538,13 @@ export const protocols: Protocol[] = [
     name: 'Ravi et al.',
     category: 'execution-infra',
     zhang: 'Table 1 [60]',
+    originalSources: [
+      {
+        title:
+          'Ravi (2026), Agentic payments: The just-in-time liquidity protocol and the future of value exchange',
+        href: 'https://doi.org/10.36347/sjet.2026.v14i03.002',
+      },
+    ],
     variants: 'S1/S2, V1',
     summary:
       'Ravi and colleagues propose supplying funds at settlement time. Agents can make payments without reserving the full balance in advance.',
@@ -493,6 +568,13 @@ export const protocols: Protocol[] = [
     fullName: 'A402 by Li et al.',
     category: 'cross-stage',
     zhang: 'Table 1 [26]',
+    originalSources: [
+      {
+        title:
+          'Li et al. (2026), A402: Binding cryptocurrency payments to service execution for agentic commerce',
+        href: 'https://arxiv.org/abs/2603.01179v2',
+      },
+    ],
     variants: 'B1, A1/A2, S2, G3, V2, C3',
     summary:
       'Li and colleagues designed Atomic Service Channels to link payment to delivery. A trusted execution environment verifies the result before the payment can settle.',
@@ -523,6 +605,13 @@ export const protocols: Protocol[] = [
     category: 'cross-stage',
     zhang: 'Table 1 [27]',
     imf: 'Mitigation strategies',
+    originalSources: [
+      {
+        title:
+          'Acharya (2025), Secure autonomous agent payments: Verifying authenticity and intent in a trustless environment',
+        href: 'https://arxiv.org/abs/2511.15712',
+      },
+    ],
     variants: 'B2, A1, E2/E3, G3, V1, C3',
     summary:
       "Acharya and colleagues link the user's approved instructions to a payment through a cryptographic proof. A smart contract checks that proof before releasing the funds.",
@@ -553,6 +642,16 @@ export const protocols: Protocol[] = [
     fullName: 'EIP-2612 / Permit2',
     category: 'primitives',
     zhang: 'Sections 4.2 and 4.3 [62, 64]',
+    originalSources: [
+      {
+        title: 'ERC-2612: Permit extension for EIP-20 signed approvals',
+        href: 'https://eips.ethereum.org/EIPS/eip-2612',
+      },
+      {
+        title: 'Permit2 overview',
+        href: 'https://docs.uniswap.org/contracts/permit2/overview',
+      },
+    ],
     variants: 'A2, E2, O3, V1',
     summary:
       'EIP-2612 and Permit2 let token owners sign ERC-20 approvals off-chain. A facilitator can submit the approval and pay the network fee.',
@@ -581,6 +680,12 @@ export const protocols: Protocol[] = [
     name: 'UCP',
     category: 'imf-commerce',
     imf: 'Introduction and table 2',
+    originalSources: [
+      {
+        title: 'Universal Commerce Protocol specification',
+        href: 'https://ucp.dev/latest/specification/overview/',
+      },
+    ],
     variants: 'D1, B1/B2, V2 (Order)',
     summary:
       "Google's Universal Commerce Protocol defines how agents browse catalogs, compare offers, prepare checkout and track orders. An external payment provider settles the purchase.",
@@ -606,6 +711,12 @@ export const protocols: Protocol[] = [
     fullName: 'ACP by OpenAI and Stripe',
     category: 'imf-commerce',
     imf: 'Table 2 and box 1',
+    originalSources: [
+      {
+        title: 'Agentic Commerce Protocol specification',
+        href: 'https://www.agenticcommerce.dev/docs',
+      },
+    ],
     variants: 'D1, B1, A2 (SPT), E2, V2, C2',
     summary:
       'OpenAI and Stripe developed the Agentic Commerce Protocol for checkout in a conversation. The retailer remains the merchant of record.',
@@ -631,6 +742,12 @@ export const protocols: Protocol[] = [
     name: 'MCP',
     category: 'imf-commerce',
     imf: 'Introduction, layer 1 and table 2',
+    originalSources: [
+      {
+        title: 'Model Context Protocol specification',
+        href: 'https://modelcontextprotocol.io/specification/2025-11-25',
+      },
+    ],
     variants: 'D1',
     summary:
       'The Model Context Protocol lets agents find and call tools on external servers. These tools can expose merchant catalogs or payment services.',
@@ -650,6 +767,12 @@ export const protocols: Protocol[] = [
     fullName: 'A2A Protocol',
     category: 'imf-commerce',
     imf: 'Introduction, layer 1 and table 2',
+    originalSources: [
+      {
+        title: 'Agent2Agent protocol specification',
+        href: 'https://a2a-protocol.org/latest/specification/',
+      },
+    ],
     variants: 'D1',
     summary:
       'The Agent2Agent protocol lets agents from different providers find one another, exchange plans and delegate tasks.',
@@ -668,6 +791,12 @@ export const protocols: Protocol[] = [
     name: 'AP2',
     category: 'imf-auth',
     imf: 'Introduction, layer 2 and table 2',
+    originalSources: [
+      {
+        title: 'Agent Payments Protocol specification',
+        href: 'https://ap2-protocol.org/ap2/specification/',
+      },
+    ],
     variants: 'B2, A1/A2, E2/E3, V2, C2',
     summary:
       'The Agent Payments Protocol uses signed checkout and payment mandates to record what a user authorizes an agent to buy. It can work with cards, bank transfers or stablecoins.',
@@ -702,6 +831,16 @@ export const protocols: Protocol[] = [
     fullName: 'OAuth 2.0 / OIDC',
     category: 'imf-auth',
     imf: 'Layer 2 and table 2',
+    originalSources: [
+      {
+        title: 'RFC 6749: The OAuth 2.0 authorization framework',
+        href: 'https://www.rfc-editor.org/rfc/rfc6749',
+      },
+      {
+        title: 'OpenID Connect Core 1.0',
+        href: 'https://openid.net/specs/openid-connect-core-1_0.html',
+      },
+    ],
     variants: 'E1/E2',
     summary:
       'OpenID Connect verifies identity. OAuth 2.0 lets a user or organization grant an agent limited access to a service.',
@@ -720,6 +859,12 @@ export const protocols: Protocol[] = [
     name: 'ERC-6900',
     category: 'imf-auth',
     imf: 'Layer 2 and table 2',
+    originalSources: [
+      {
+        title: 'ERC-6900: Modular smart contract accounts',
+        href: 'https://eips.ethereum.org/EIPS/eip-6900',
+      },
+    ],
     variants: 'A3, E3, O2, V1',
     summary:
       'ERC-6900 defines modules for Ethereum smart accounts. Owners can add spending limits, rules for permitted recipients and temporary session keys.',
@@ -744,6 +889,12 @@ export const protocols: Protocol[] = [
     name: 'ERC-1812',
     category: 'imf-auth',
     imf: 'Layer 2 and table 2',
+    originalSources: [
+      {
+        title: 'ERC-1812: Ethereum verifiable claims',
+        href: 'https://eips.ethereum.org/EIPS/eip-1812',
+      },
+    ],
     variants: 'A1/A2, E2',
     summary:
       "Ethereum's Verifiable Claims proposal lets an issuer sign a claim about an identity or a permission without storing the claim on the blockchain.",
@@ -762,6 +913,12 @@ export const protocols: Protocol[] = [
     name: 'ERC-780',
     category: 'imf-auth',
     imf: 'Table 2',
+    originalSources: [
+      {
+        title: 'ERC-780: Ethereum Claims Registry proposal',
+        href: 'https://github.com/ethereum/EIPs/issues/780',
+      },
+    ],
     variants: 'D2, A1',
     summary:
       'The Ethereum Claims Registry lets issuers publish, update and revoke claims about an address. Agents can use these claims to check an identity.',
@@ -782,6 +939,12 @@ export const protocols: Protocol[] = [
     fullName: 'Visa Intelligent Commerce',
     category: 'imf-rails',
     imf: 'Layer 1, box 1 and table 2',
+    originalSources: [
+      {
+        title: 'Visa Intelligent Commerce documentation',
+        href: 'https://developer.visa.com/docs/visa-intelligent-commerce',
+      },
+    ],
     variants: 'D2, A2, E2/E3, S1 (Card), V2, C2',
     summary:
       'Visa Intelligent Commerce lets registered agents shop with Visa payment tokens. The issuer checks each purchase before the card network settles it.',
@@ -808,6 +971,12 @@ export const protocols: Protocol[] = [
     fullName: 'PayPal / Cymbio',
     category: 'imf-rails',
     imf: 'Box 1',
+    originalSources: [
+      {
+        title: 'PayPal and Cymbio: Agentic commerce services announcement',
+        href: 'https://investor.pypl.com/news-and-events/news-details/2025/PayPal-Launches-Agentic-Commerce-Services-to-Power-AI-Driven-Shopping/default.aspx',
+      },
+    ],
     variants: 'D1, E2, V2, C2',
     summary:
       'Cymbio connects retailer catalogs to shopping agents. PayPal handles checkout, checks for fraud and settles the payment while the retailer remains the merchant of record.',
@@ -834,6 +1003,17 @@ export const protocols: Protocol[] = [
     fullName: 'RTGS / SWIFT gpi / B2B',
     category: 'imf-rails',
     imf: 'Layer 3, table 2 and cross-border payments',
+    originalSources: [
+      {
+        title: 'BIS: Real-time gross settlement systems',
+        href: 'https://www.bis.org/publications/real-time-gross-settlement-systems',
+      },
+      { title: 'Swift GPI', href: 'https://www.swift.com/products/swift-gpi' },
+      {
+        title: 'Visa B2B Connect documentation',
+        href: 'https://developer.visa.com/docs/vba',
+      },
+    ],
     variants: 'V1/V2, C2',
     summary:
       'Banks use real-time gross settlement systems to settle payments. SWIFT gpi tracks international payments, and Visa B2B Connect routes payments between businesses.',
